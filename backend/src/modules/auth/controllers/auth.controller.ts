@@ -178,6 +178,7 @@ logout = asyncHandler(async(req:Request,res:Response)=>{
 
 googleAuth = asyncHandler(async(req:Request,res:Response)=>{
     const {idToken} = req.body;
+    console.log(idToken)
     const result = await this._authService.googleAuth(idToken);
     
     const isAdmin = result.user.role === "admin";

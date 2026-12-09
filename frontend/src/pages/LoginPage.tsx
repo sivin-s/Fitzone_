@@ -214,6 +214,7 @@ export default function LoginPage() {
                                 <GoogleLogin
                                     onSuccess={(credentialResponse) => {
                                         const idToken = credentialResponse.credential;
+                                        // console.log(idToken)
                                         if (idToken) {
                                             googleLoginMutation.mutate(idToken);
                                         }

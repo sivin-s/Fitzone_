@@ -4,7 +4,11 @@ import { UnauthorizedError } from "../errors/UnauthorizedError.error";
 import type { IGoogleAuthProvider } from "../interfaces/IGoogleAuthProvider.interface";
 
 export class GoogleAuthProvider implements IGoogleAuthProvider{
-    private readonly client = new OAuth2Client(env.GOOGLE_CLIENT_ID);
+    private readonly client = new OAuth2Client(
+        env.GOOGLE_CLIENT_ID,
+     env.GOOGLE_CLIENT_SECRET,
+     env.GOOGLE_CALLBACK_URL
+    );
     
     async verify(idToken: string){
         try{

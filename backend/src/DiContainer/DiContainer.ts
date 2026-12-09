@@ -2,7 +2,7 @@ import {Container} from 'inversify';
 import type { ILogger } from '../shared/interfaces/ILogger.interface';
 import { ADMIN_TYPES, AUTH_TYPES, LOGGER_TYPES, USER_TYPES } from '../DITypes/Index.DIType';
 import { LoggerService } from '../shared/services/logger.service';
-import { IAuthController } from '../modules/auth/interfaces/IAuthController.interface';
+import type { IAuthController } from '../modules/auth/interfaces/IAuthController.interface';
 import { AuthController } from '../modules/auth/controllers/auth.controller';
 import type { IAuthService } from '../modules/auth/interfaces/IAuthService.interface';
 import { AuthService } from '../modules/auth/services/auth.service';
@@ -26,7 +26,7 @@ import type { IAdminService } from '../modules/admin/interfaces/IAdminService.in
 import { AdminService } from '../modules/admin/services/admin.service';
 import type { IAdminRepository } from '../modules/admin/interfaces/IAdminRepository.interface';
 import { AdminRepository } from '../modules/admin/repositories/admin.repository';
-import type { IUserProfileRepository } from '../modules/users/interfaces/IUserProfileRepository.interface';
+import type { IUserProfileRepository, IUserReader } from '../modules/users/interfaces/IUserProfileRepository.interface';
 import { UserProfileRepository } from '../modules/users/repositories/userProfile.repository';
 
 
@@ -50,6 +50,7 @@ appContainer.bind<IAuthRepository>(AUTH_TYPES.IAuthRepository).to(AuthRepository
 appContainer.bind<IUserController>(USER_TYPES.IUserController).to(UserController);
 appContainer.bind<IUserService>(USER_TYPES.IUserService).to(UserService)
 appContainer.bind<IUserProfileRepository>(USER_TYPES.IUserProfileRepository).to(UserProfileRepository)
+appContainer.bind<IUserReader>(INFRA_TYPES.IUserReader).toService(USER_TYPES.IUserProfileRepository); //  reuse the existing IUserProfileRepository rather than creating another repository instance.
 
 // Infrastructure - external tools and dbs
 appContainer.bind(INFRA_TYPES.IOtpService)

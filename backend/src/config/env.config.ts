@@ -12,8 +12,6 @@ const envSchema = z.object({
     CLIENT_URL: z.string(),
     MONGO_URI: z.string(),
     REDIS_URI: z.string(),
-    JWT_ACCESS_TOKEN: z.string(),
-    JWT_REFRESH_TOKEN: z.string(),
     ACCESS_TOKEN_EXPIRES_IN: z.string().default("15m"),
     REFRESH_TOKEN_EXPIRES_IN: z.string().default("7d"),
     GOOGLE_CLIENT_ID: z.string(),
